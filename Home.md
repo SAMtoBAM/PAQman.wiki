@@ -1,5 +1,3 @@
-Welcome to the GenomEval wiki!
-
 # GenomEval
 GenomEval is combines a set of tools (and a few in-house scripts) designed to comprehensively evaluate a de-novo genome assembly using a range of important metrics and without the need for a reference <br/>
 <i/>Note: GenomEval has been primarily designed for long-read reference quality assemblies </i>
