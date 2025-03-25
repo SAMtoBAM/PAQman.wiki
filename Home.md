@@ -1,18 +1,18 @@
-# GenomEval
-GenomEval is combines a set of tools (and a few in-house scripts) designed to comprehensively evaluate a de-novo genome assembly using a range of important metrics and without the need for a reference <br/>
-<i/>Note: GenomEval has been primarily designed for long-read reference quality assemblies </i>
+# Post-Assembly Quality manager (PAQman)
+PAQman is combines a set of tools (and a few in-house scripts) designed to comprehensively evaluate a de-novo genome assembly using a range of important metrics and without the need for a reference <br/>
+<i/>Note: PAQman has been primarily designed for long-read reference quality assemblies </i>
 
 The ease of assembling a reference-quality genome has improved dramatically in the past few years <br/>
 However, good practices on how to evaluate and compare the resulting assembly has lagged behind <br/>
 Although there exists tools for the job, they are often used sporadically <br/>
 Because of this the important metrics that they calculate are often overlooked making it difficult to fully evaluate an assembly and have a complete image of quality  <br/>
-This is where GenomEval steps in: 
+This is where PAQman steps in: 
 
-GenomeEval combines a set of tools (and a few in-house scripts) that each evaluate their own important metrics; and provides you with a summary of the compiled results <br/>
-Now if you ever run an assembler, GenomEval can be your next step for comprehensive genome evaluation statistics <br/>
+PAQman combines a set of tools (and a few in-house scripts) that each evaluate their own important metrics; and provides you with a summary of the compiled results <br/>
+Now if you ever run an assembler, PAQman can be your next step for comprehensive assembly evaluation statistics <br/>
 The summary statistics can be used to comprehensively evaluate different assemblies for the same dataset/sample <br/>
-And no reference genome is required for any of the statistics <br/>
-Laslty, GenomEval only requires what most people already have access to for the assembly process, long- and (or not) short reads, so there is not need to gather more data <br/>
+And no reference assembly is required for any of the statistics <br/>
+Laslty, PAQman only requires what most people already have access to for the assembly process, long- and (or not) short reads, so there is not need to gather more data <br/>
 
 
 The 6 important metrics and the tools chosen to evaluate them:
@@ -21,14 +21,14 @@ Contiguity: Quast (great easy tool for quick asembly evaluation) <br/>
 Gene content: BUSCO (uses commonly conserved genes to measure of how well coding sequences have been assembled) <br/>
 Completeness and Error rate: Merqury (a k-mer based approach to determine how much of the entire genomic material has been assembled and the rate of error) <br/>
 Correctness: Filtlong + CRAQ (long-read downsampling + read alignment detection of structural assembly error) <br/>
-Coverage: bwa-mem/minimap2 + samtools/bedtools + genomeval-specific (alignment + processing of coverage + visualising relative coverage for each contig) <br/>
-Telomerality*: seqkit + genomeval-specific (identifying telomere sequences + determining if contigs have terminal telomeric repeats) <br/>
+Coverage: bwa-mem/minimap2 + samtools/bedtools + PAQman-specific (alignment + processing of coverage + visualising relative coverage for each contig) <br/>
+Telomerality*: seqkit + PAQman-specific (identifying telomere sequences + determining if contigs have terminal telomeric repeats) <br/>
 
 <i>*I am using 'Telomerality' as a term to describe stats about how many of the assembled contig have reached telomere sequences giving confidence of structural completeness at contig ends in repeat regions </i>
 
 
 ```
-genomeval -g genome.fa -l long-reads.fq.gz -x ont -1 illumina.R1.fq.gz -2 illumina.R2.fq.gz -b eukaryota -w 30000 -s 10000 -r TTAGGG -p genome -o genomeval_output -c yes
+paqman -g genome.fa -l long-reads.fq.gz -x ont -1 illumina.R1.fq.gz -2 illumina.R2.fq.gz -b eukaryota -w 30000 -s 10000 -r TTAGGG -p genome -o paqman_output -c yes
 
 Required inputs:
 -a | --assembly     Genome assemly in fasta format (*.fa / *.fasta / *.fna) and can be gzipped (*.gz)
@@ -46,7 +46,7 @@ Optional parameters:
 -w | --window       Number of basepairs for window averaging for coverage (default: 30000)
 -s | --slide        Number of basepairs for the window to slide for coverage (default: 10000)
 -p | --prefix       Prefix for output (default: name of assembly file (-a) before the fasta suffix)
--o | --output       Name of output folder for all results (default: genomeeval_output)
+-o | --output       Name of output folder for all results (default: paqman_output)
 -c | --cleanup      Remove a large number of files produced by each of the tools that can take up a lot of space. Choose between 'yes' or 'no' (default: 'yes')
 -h | --help         Print this help message
 ```
@@ -56,12 +56,12 @@ Optional parameters:
 
 ### Conda installation
 ```
-conda install genomeeval
+conda install paqman
 ```
 
 ### Quick run
 ```
-genomeval -g genome.fa -l long-reads.fq.gz
+paqman -g genome.fa -l long-reads.fq.gz
 ```
 
 
