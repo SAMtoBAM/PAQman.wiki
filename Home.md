@@ -14,7 +14,7 @@ Contiguity; Gene Content; Completeness; Error rate; Correctness; Coverage; Telom
 
 ### Conda installation
 ```
-conda install paqman
+conda install samtobam::paqman
 ```
 
 ### Quick run
