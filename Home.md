@@ -122,12 +122,12 @@ paqplot will provide two images (alongside the R scripts used to generate them) 
 First: Figures containing all of the raw variables compared <br/>
 A radar plot for stats of percentages and a lollipop plot for all others (due to the wildly different scales)
 
-![](https://github.com/SAMtoBAM/PAQman/blob/main/logo/example.raw_values.svg)
+![](https://github.com/SAMtoBAM/PAQman/blob/main/figures/example.raw_values.svg)
 
 Second: A figure containing a subset of stats and their relative values (i.e. all stats divided by the maximum value for that stat) <br/>
 In this example, all stats should be maximised except for contig count hence the PACman like shape below
 
-![](https://github.com/SAMtoBAM/PAQman/blob/main/logo/example.relative_values.svg)
+![](https://github.com/SAMtoBAM/PAQman/blob/main/figures/example.relative_values.svg)
 
 
 
