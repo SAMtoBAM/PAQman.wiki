@@ -1,0 +1,3 @@
+<p align="center" >
+    <img src="https://github.com/SAMtoBAM/PAQman/blob/main/figures/paqman_schematic.svg" width=70%>
+</p>
