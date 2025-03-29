@@ -96,15 +96,58 @@ Can find these classifications (and coordinates/distance from edge etc) for each
 
 ## Comparing PAQman output across multiple assemblies
 
-```
-##concatenate all the output files and give them a header
-echo "strain;assembly;quast_#contigs;quast_#contigs>10kb;quast_assembly_size;quast_assembly_N50;quast_assembly_N90;quast_largest_contig;BUSCO_db;BUSCO_total;BUSCO_complete;BUSCO_complete_single;BUSCO_fragmented;BUSCO_missing;merqury_completeness(%);merqury_qv(phred);CRAQ_average_CRE(%);CRAQ_average_CSE(%);telomeric_ends;telomeric_ends(%);t2t_contigs" | tr ';' '\t' >  summary_stats.combined.tsv
-
-paqplot -i summary_stats.combined.tsv -p paqplot -o summary_stats.combined.paqplot
+PAQman also has a tool (paqplot) to compare and analyse summary files from multiple assemblies <br/>
+This makes it easier to benchmark tools and parameters using all the variables analysed  <br/>
+Simply provide paqplots with a combined summary file (with the same header) or a list of paths to the summary files
 
 ```
+	paqplot -s summary_file.tsv -p genome -o paqman_output -c yes
+	OR
+	paqplot -l list_of_summary_files.txt -p genome -o paqman_output -c yes
+
+	
+	Required inputs:
+	-s | --summary     A PAQman summary file with multiple assemblies combined and the same header
+	-l | --list		   A list of paths to multiple summary files
+	
+	Optional parameters:
+	-p | --prefix       Prefix for output (default: paqplot)
+	-o | --output       Name of output folder for all results (default: paqplot_output)
+	-c | --cleanup      Remove a large number of files produced by each of the tools that can take up a lot of space. Choose between 'yes' or 'no' (default: 'yes')
+	-h | --help         Print this help message
+	
+```
+
+paqplot will provide two images (alongside the R scripts used to generate them) <br/>
+First: Figures containing all of the raw variables compared <br/>
+A radar plot for stats of percentages and a lollipop plot for all others (due to the wildly different scales)
+
+
+
+Second: A figure containing a subset of stats and their relative values (i.e. all stats divided by the maximum value for that stat) <br/>
+In this example, all stats should be maximised except for contig count hence the PACman like shape below
 
 ![](https://github.com/SAMtoBAM/PAQman/blob/main/paqmanplot_eg.svg)
+
+
+
+
+To easily combined multiple outputs run:
+```
+##concatenate all the output files and give them the same header
+echo "strain;assembly;quast_#contigs;quast_#contigs>10kb;quast_assembly_size;quast_assembly_N50;quast_assembly_N90;quast_largest_contig;BUSCO_db;BUSCO_total;BUSCO_complete;BUSCO_complete_single;BUSCO_fragmented;BUSCO_missing;merqury_completeness(%);merqury_qv(phred);CRAQ_average_CRE(%);CRAQ_average_CSE(%);telomeric_ends;telomeric_ends(%);t2t_contigs" | tr ';' '\t' >  summary_stats.combined.tsv
+
+##just change pathn to the path to your summary files
+for summaryfile in path1 path2 path3 path4
+do
+tail -n+2 ${summaryfile} 
+done >> summary_stats.combined.tsv
+
+##you can now input the summary_stats.combined.tsv file to paqplots (-s)
+
+```
+
+
 
 
 
