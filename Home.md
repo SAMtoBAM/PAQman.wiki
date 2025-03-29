@@ -1,6 +1,8 @@
 # Post-Assembly Quality manager (PAQman)
 
-![](https://github.com/SAMtoBAM/PAQman/blob/main/paqman_logo_grey.svg)
+<p align="center" >
+    <img src="https://github.com/SAMtoBAM/PAQman/blob/main/logo/paqman_logo_grey.svg" width=70%>
+</p>
 
 PAQman is combines a set of tools (and a few in-house scripts) designed to comprehensively evaluate a de-novo genome assembly using a range of important metrics and without the need for a reference <br/>
 <i/>Note: PAQman has been primarily designed for long-read reference quality assemblies </i>
@@ -122,14 +124,16 @@ paqplot will provide two images (alongside the R scripts used to generate them) 
 First: Figures containing all of the raw variables compared <br/>
 A radar plot for stats of percentages and a lollipop plot for all others (due to the wildly different scales)
 
-![](https://github.com/SAMtoBAM/PAQman/blob/main/figures/example.raw_values.svg)
+<p align="center" >
+    <img src="https://github.com/SAMtoBAM/PAQman/blob/main/figures/example.raw_values.svg" width=50%>
+</p>
 
 Second: A figure containing a subset of stats and their relative values (i.e. all stats divided by the maximum value for that stat) <br/>
 In this example, all stats should be maximised except for contig count hence the PACman like shape below
 
-![](https://github.com/SAMtoBAM/PAQman/blob/main/figures/example.relative_values.svg)
-
-
+<p align="center" >
+    <img src="https://github.com/SAMtoBAM/PAQman/blob/main/figures/example.relative_values.svg" width=50%>
+</p>
 
 
 To easily combined multiple outputs run:
