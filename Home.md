@@ -21,12 +21,12 @@ conda install samtobam::paqman
 
 ### Quick run
 ```
-paqman -a assembly.fa -l long-reads.fq.gz
+paqman.sh -a assembly.fa -l long-reads.fq.gz
 ```
 
 
 ```
-paqman -a assembly.fa -l long-reads.fq.gz -x ont -1 illumina.R1.fq.gz -2 illumina.R2.fq.gz -b eukaryota -w 30000 -s 10000 -r TTAGGG -p genome -o paqman_output -c yes
+paqman.sh -a assembly.fa -l long-reads.fq.gz -x ont -1 illumina.R1.fq.gz -2 illumina.R2.fq.gz -b eukaryota -w 30000 -s 10000 -r TTAGGG -p genome -o paqman_output -c yes
 
 Required inputs:
 -a | --assembly     Genome assemly in fasta format (*.fa / *.fasta / *.fna) and can be gzipped (*.gz)
@@ -103,9 +103,9 @@ This makes it easier to benchmark tools and parameters using all the variables a
 Simply provide paqplots with a combined summary file (with the same header) or a list of paths to the summary files
 
 ```
-	paqplot -s summary_file.tsv -p genome -o paqman_output -c yes
+	paqplot.sh -s summary_file.tsv -p genome -o paqman_output -c yes
 	OR
-	paqplot -l list_of_summary_files.txt -p genome -o paqman_output -c yes
+	paqplot.sh -l list_of_summary_files.txt -p genome -o paqman_output -c yes
 
 	
 	Required inputs:
