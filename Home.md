@@ -1,7 +1,7 @@
 # Post-Assembly Quality manager (PAQman)
 
 <p align="center" >
-    <img src="https://github.com/SAMtoBAM/PAQman/blob/main/logo/paqman_logo_grey.svg" width=70%>
+    <img src="https://github.com/SAMtoBAM/PAQman/blob/main/logo/paqman_logo_grey.png" width=70%>
 </p>
 
 PAQman is combines a set of tools (and PAQman scripts) designed to comprehensively evaluate a de-novo genome assembly using a range of important metrics and without the need for a reference <br/>
