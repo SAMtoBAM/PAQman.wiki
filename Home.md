@@ -4,6 +4,8 @@
     <img src="https://github.com/SAMtoBAM/PAQman/blob/main/logo/paqman_logo_grey.png" width=70%>
 </p>
 
+## **NOT UPDATED SINCE v1.0; PLEASE REFER TO GITHUB README**
+
 PAQman is combines a set of tools (and PAQman scripts) designed to comprehensively evaluate a de-novo genome assembly using a range of important metrics and without the need for a reference <br/>
 <i/>Note: PAQman has been primarily designed for long-read reference quality assemblies </i>
 
